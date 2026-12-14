@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Inventario Hospitalario</title>
+
+    <link rel="stylesheet" href="codigo.css">
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+        defer>
+    </script>
+
+    <script type="module" src="codigo.js"></script>
+</head>
+
+<body>
+
+    <main class="contenedor">
+
+        <h1>Sistema de Inventario Hospitalario</h1>
+
+        <section class="acceso-pagina">
+            <h2>Acceso al sistema</h2>
+
+            <p>
+                Escanea este código QR para acceder al sistema
+                desde otro dispositivo.
+            </p>
+
+            <div id="codigoAccesoQR"></div>
+
+            <small>Acceso mediante código QR</small>
+        </section>
+
+        <nav class="menu">
+            <button id="btnGenerar" type="button">
+                Generar código
+            </button>
+
+            <button id="btnInformacion" type="button">
+                Mostrar información
+            </button>
+        </nav>
+
+        <!-- GENERAR INVENTARIO -->
+        <section id="seccionGenerar">
+
+            <h2>Registrar inventario</h2>
+
+            <label for="descripcion">Descripción del equipo</label>
+            <input
+                type="text"
+                id="descripcion"
+                placeholder="Ej. Monitor de signos vitales"
+                required
+            >
+
+            <label for="numeroInventario">
+                Número Nacional de Inventario
+            </label>
+            <input
+                type="text"
+                id="numeroInventario"
+                placeholder="Ej. INV2026001"
+                required
+            >
+
+            <label for="marca">Marca</label>
+            <input
+                type="text"
+                id="marca"
+                placeholder="Ej. Philips"
+                required
+            >
+
+            <label for="modelo">Modelo</label>
+            <input
+                type="text"
+                id="modelo"
+                placeholder="Ej. IntelliVue"
+                required
+            >
+
+            <label for="ubicacion">Ubicación</label>
+            <input
+                type="text"
+                id="ubicacion"
+                placeholder="Ej. Área de urgencias"
+                required
+            >
+
+            <label for="centroCostos">Centro de costos</label>
+            <input
+                type="text"
+                id="centroCostos"
+                placeholder="Ej. CC001"
+                required
+            >
+
+            <label for="comentarios">
+                Comentarios o avances
+            </label>
+            <textarea
+                id="comentarios"
+                placeholder="Escribe comentarios o avances del equipo..."
+                required
+            ></textarea>
+
+            <button
+                class="btn-generar"
+                id="generar"
+                type="button"
+            >
+                Generar código QR
+            </button>
+
+            <p id="estado">
+                Esperando información...
+            </p>
+
+            <div id="codigoQR"></div>
+
+            <button id="descargar" type="button" disabled>
+                Descargar código QR
+            </button>
+
+        </section>
+
+        <!-- MOSTRAR INFORMACION -->
+        <section id="seccionInformacion" hidden>
+
+            <div id="login">
+
+                <h2>Acceso administrativo</h2>
+
+                <label for="usuario">Usuario</label>
+                <input
+                    type="text"
+                    id="usuario"
+                    placeholder="Ingresa tu usuario"
+                >
+
+                <label for="contrasena">Contraseña</label>
+                <input
+                    type="password"
+                    id="contrasena"
+                    placeholder="Ingresa tu contraseña"
+                >
+
+                <button id="btnLogin" type="button">
+                    Iniciar sesión
+                </button>
+
+                <p id="mensajeLogin"></p>
+
+            </div>
+
+            <div id="panelInformacion" hidden>
+
+                <h2>Inventario registrado</h2>
+
+                <div id="listaInformacion"></div>
+
+                <button id="btnCerrarSesion" type="button">
+                    Cerrar sesión
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
